@@ -14,12 +14,12 @@ public class LibraryParser {
     private static final Pattern YEAR_PATTERN = Pattern.compile("[\\[({]((?:19|20)\\d{2})[\\])}]");
     private static final Pattern PROVIDER_PATTERN = Pattern.compile("[\\[({](tmdb|tvdb|imdb)(?:id)?[-=](tt\\d+|\\d+)[\\])}]", Pattern.CASE_INSENSITIVE);
 
-    public static void parse(String name) {
-        Optional<String> title = LibraryParser.parseTitle(name);
-        Optional<String> year = LibraryParser.parseYear(name);
-        Map<Provider, String> providers = LibraryParser.parseProviders(name);
-
-        log.info(title.get() + " || " + year.get() + " || " + providers.toString());
+    public static ParsedMedia parse(String name) {
+        return new ParsedMedia(
+            LibraryParser.parseTitle(name),
+            LibraryParser.parseYear(name),
+            LibraryParser.parseProviders(name)
+        );
     }
 
     private static Optional<String> parseTitle(String text) {

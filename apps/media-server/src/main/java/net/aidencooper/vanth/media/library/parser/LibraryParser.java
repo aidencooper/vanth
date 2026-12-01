@@ -19,7 +19,7 @@ public class LibraryParser {
         Optional<String> year = LibraryParser.parseYear(name);
         Map<Provider, String> providers = LibraryParser.parseProviders(name);
 
-        IO.println(title.get() + " || " + year.get() + " || " + providers.toString());
+        log.info(title.get() + " || " + year.get() + " || " + providers.toString());
     }
 
     private static Optional<String> parseTitle(String text) {

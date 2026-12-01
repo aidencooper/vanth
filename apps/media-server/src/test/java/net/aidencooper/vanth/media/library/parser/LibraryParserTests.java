@@ -90,7 +90,6 @@ public class LibraryParserTests {
 
     @Test 
     void parseTest() {
-        IO.println("VALID FILENAMES");
         this.VALID_FILENAMES.forEach(filename -> {
             LibraryParser.parse(filename);
         });
